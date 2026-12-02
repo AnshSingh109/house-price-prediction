@@ -90,14 +90,18 @@ Evaluation metrics include:
 - Interactive Streamlit interface
 - Property details display
 - House area and price visualization
-
-## Future Improvements
-
-- Location-based pricing
-- Random Forest model
+- Location-based house price prediction
 - Property comparison
-- Downloadable prediction reports
-- Advanced real estate analytics
+- Downloadable CSV reports
+- Dataset overview and visualizations
+- Installation and run instructions
+
+## Future Enhancement
+- Map integration, 
+- Multiple ML models, 
+- AI recommendations, 
+- Real estate analytics dashboard
+
 
 ## Disclaimer
 

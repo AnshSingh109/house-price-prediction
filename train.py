@@ -4,6 +4,10 @@ import pandas as pd
 # Load dataset
 data = pd.read_csv("data/house_data.csv")
 
+print(data.head())
+print(data.shape)
+print(data["Location"].unique())
+
 # Display first five rows
 print(data.head())
 
@@ -28,16 +32,21 @@ plt.xlabel("Area (Square Feet)")
 plt.ylabel("Price (Lakhs)")
 plt.title("House Area vs Price")
 
-plt.show()
+plt.show(block=False)
+plt.pause(2)
+plt.close()
 
 
-# Separate features and target
-
-X = data[["Area", "Bedrooms", "Bathrooms", "Age"]]
+# Separate input features and target
+X = data[["Area", "Bedrooms", "Bathrooms", "Age", "Location"]]
 y = data["Price"]
 
-print("Features:")
+# Convert Location into numerical columns
+X = pd.get_dummies(X, columns=["Location"], dtype=int)
+
+print("Features after encoding:")
 print(X.head())
+
 
 print("\nTarget:")
 print(y.head())
