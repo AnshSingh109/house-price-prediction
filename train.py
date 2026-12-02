@@ -4,17 +4,17 @@ import pandas as pd
 # Load dataset
 data = pd.read_csv("data/house_data.csv")
 
-# # Display first five rows
-# print(data.head())
+# Display first five rows
+print(data.head())
 
-# # Dataset information
-# print(data.info())
+# Dataset information
+print(data.info())
 
-# # Statistical summary
-# print(data.describe())
+# Statistical summary
+print(data.describe())
 
-# # Check missing values
-# print(data.isnull().sum())
+# Check missing values
+print(data.isnull().sum())
 
 
 # Now we'll understand how house area relates to house price using a scatter plot.
@@ -22,13 +22,13 @@ data = pd.read_csv("data/house_data.csv")
 import matplotlib.pyplot as plt
 
 # Relationship between Area and Price
-# plt.scatter(data["Area"], data["Price"])
+plt.scatter(data["Area"], data["Price"])
 
-# plt.xlabel("Area (Square Feet)")
-# plt.ylabel("Price (Lakhs)")
-# plt.title("House Area vs Price")
+plt.xlabel("Area (Square Feet)")
+plt.ylabel("Price (Lakhs)")
+plt.title("House Area vs Price")
 
-# plt.show()
+plt.show()
 
 
 # Separate features and target
@@ -36,11 +36,11 @@ import matplotlib.pyplot as plt
 X = data[["Area", "Bedrooms", "Bathrooms", "Age"]]
 y = data["Price"]
 
-# print("Features:")
-# print(X.head())
+print("Features:")
+print(X.head())
 
-# print("\nTarget:")
-# print(y.head())
+print("\nTarget:")
+print(y.head())
 
 
 
@@ -53,8 +53,8 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-# print("Training samples:", len(X_train))
-# print("Testing samples:", len(X_test))
+print("Training samples:", len(X_train))
+print("Testing samples:", len(X_test))
 
 
 
@@ -66,18 +66,18 @@ model = LinearRegression()
 # Train the model
 model.fit(X_train, y_train)
 
-# print("Model training completed!")
+print("Model training completed!")
 
 
 
 # Make predictions on test data
 predictions = model.predict(X_test)
 
-# print("Predicted Prices:")
-# print(predictions)
+print("Predicted Prices:")
+print(predictions)
 
-# print("\nActual Prices:")
-# print(y_test.values)
+print("\nActual Prices:")
+print(y_test.values)
 
 
 # Compare actual and predicted prices
@@ -86,8 +86,8 @@ comparison = pd.DataFrame({
     "Predicted Price": predictions
 })
 
-# print("\nPrediction Comparison:")
-# print(comparison)
+print("\nPrediction Comparison:")
+print(comparison)
 
 
 from sklearn.metrics import mean_absolute_error
